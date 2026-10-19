@@ -25,7 +25,7 @@ type StreamConfig = {
 
 export const endpoints = [
   {
-    name: "Public Stream",
+    name: "LMB Public Stream",
     LDES_BASE:
       "https://mandatenbeheer.lokaalbestuur.vlaanderen.be/streams/ldes/public",
     FIRST_PAGE:
@@ -55,5 +55,15 @@ export const endpoints = [
         });
       }
     },
+  },
+  {
+    name: "MOW Dev",
+    LDES_BASE: "https://dev.roadsigns.lblod.info/ldes-mow-register/",
+    FIRST_PAGE: "https://dev.roadsigns.lblod.info/ldes-mow-register/1",
+    TARGET_GRAPH: "http://mu.semte.ch/graphs/ldes-validation/mow/content",
+    STATUS_GRAPH: "http://mu.semte.ch/graphs/ldes-validation/mow/status",
+    EXTRA_HEADERS: {},
+    VERSION_PREDICATE: "http://purl.org/dc/terms/isVersionOf",
+    TIME_PREDICATE: "http://www.w3.org/ns/prov#generatedAtTime",
   },
 ] as StreamConfig[];

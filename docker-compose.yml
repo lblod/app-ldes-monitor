@@ -141,7 +141,7 @@ services:
       - "logging=true"
     logging: *default-logging
   ldes-watchman:
-    image: lblod/ldes-watchman-service:0.0.3
+    image: lblod/ldes-watchman-service:0.0.4
     restart: always
     labels:
       - "logging=true"
@@ -153,7 +153,7 @@ services:
       - ./config/ldes-watchman:/config/
       - ./config/application/appconfig.ts:/config/appconfig.ts
   frontend:
-    image: lblod/frontend-ldes-watchman:0.0.2
+    image: lblod/frontend-ldes-watchman:0.0.3
     labels:
       - "logging=true"
     logging: *default-logging

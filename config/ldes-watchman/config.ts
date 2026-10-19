@@ -24,6 +24,8 @@ endpoints.forEach((endpoint: any) => {
     ...endpoint,
     content: endpoint.TARGET_GRAPH,
     status: endpoint.STATUS_GRAPH,
+    timePredicate: endpoint.TIME_PREDICATE,
+    versionPredicate: endpoint.VERSION_PREDICATE,
     sparqlVerify:
       endpoint.sparqlVerify &&
       (async (streamUri: string, contentGraph: string) => {
@@ -40,6 +42,8 @@ export type Config = {
       name: string;
       content: string;
       status: string;
+      timePredicate?: string;
+      versionPredicate?: string;
       onShapeChange?: (streamUri: string, path: String) => Promise<void>;
     }
   >;
